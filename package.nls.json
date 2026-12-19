@@ -5,6 +5,7 @@
     "todo-tree.command.showFlatView.title": "Show Flat View",
     "todo-tree.command.showTagsOnlyView.title": "Show Tags Only View",
     "todo-tree.command.showTreeView.title": "Show Tree View",
+    "todo-tree.command.changedTodos.title": "Show TODOs on Changed Lines",
     "todo-tree.command.refresh.title": "Refresh",
     "todo-tree.command.expand.title": "Expand Tree",
     "todo-tree.command.collapse.title": "Collapse Tree",

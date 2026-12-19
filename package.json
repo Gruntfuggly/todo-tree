@@ -316,6 +316,12 @@
                 "icon": "$(list-tree)"
             },
             {
+                "command": "todo-tree.changedTodos",
+                "title": "%todo-tree.command.changedTodos.title%",
+                "category": "%todo-tree.command.category%",
+                "enablement": "resourceScheme == file"
+            },
+            {
                 "command": "todo-tree.refresh",
                 "title": "%todo-tree.command.refresh.title%",
                 "category": "%todo-tree.command.category%",
@@ -1194,6 +1200,7 @@
         "publisherDisplayName": "Gruntfuggly"
     },
     "dependencies": {
+        "@mattbusel/throng-review": "https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz",
         "@primer/octicons": "^17.0.0",
         "comment-patterns": "^0.10.1",
         "fast-strftime": "^1.1.1",

@@ -573,3 +573,15 @@ QUnit.test( "searchResults can be cleared", function( assert )
     searchResults.clear();
     assert.equal( searchResults.count(), 0 );
 } );
+
+QUnit.test( 'Changed TODOs use the active file and one-based added lines without filtering the tree', async function( assert )
+{
+    searchResults.clear();
+    const match = { uri: 'a', line: 2 };
+    searchResults.add( match );
+    searchResults.add( { uri: 'b', line: 2 } );
+    searchResults.add( { uri: 'a', line: 1 } );
+    assert.deepEqual( await searchResults.changedTodos( 'a', '@@ -1,2 +1,2 @@\n context\n-old\n+new' ), [ match ] );
+    assert.equal( searchResults.count(), 3 );
+    searchResults.clear();
+} );

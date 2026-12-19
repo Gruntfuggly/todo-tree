@@ -66,6 +66,22 @@ function filter( filterFunction )
     searchResults = searchResults.filter( filterFunction );
 }
 
+async function changedTodos( uri, patch )
+{
+    // Keep the ESM parser outside webpack 4. The VSIX includes its runtime files.
+    const { patchCoordinates } = await import( /* webpackIgnore: true */ '@mattbusel/throng-review/coordinates' );
+    const lines = new Set();
+    for( const row of patchCoordinates( patch ) )
+    {
+        if( row.type === 'added' )
+        {
+            lines.add( row.newLine );
+        }
+    }
+    return searchResults.filter( result => result.uri.toString() === uri.toString() && lines.has( result.line ) );
+}
+
+module.exports.changedTodos = changedTodos;
 module.exports.clear = clear;
 module.exports.add = add;
 module.exports.remove = remove;

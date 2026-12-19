@@ -1,6 +1,9 @@
 .vscode
 .gitignore
-node_modules/
+node_modules/**
+!node_modules/@mattbusel/throng-review/package.json
+!node_modules/@mattbusel/throng-review/coordinates.mjs
+!node_modules/@mattbusel/throng-review/LICENSE
 src/
 test/
 test-files
