@@ -1264,6 +1264,43 @@ function activate( context )
             return;
         }
 
+        context.subscriptions.push( vscode.commands.registerCommand( 'todo-tree.changedTodos', async () =>
+        {
+            const editor = vscode.window.activeTextEditor;
+            if( !editor ) return;
+            const { document } = editor;
+            const { uri, version } = document;
+            if( document.isDirty || uri.scheme !== 'file' )
+            {
+                return vscode.window.showInformationMessage( 'Save the file before looking for changed TODOs.' );
+            }
+            const git = vscode.extensions.getExtension( 'vscode.git' );
+            const repository = git && ( await git.activate() ).getAPI( 1 ).getRepository( uri );
+            if( !repository ) return vscode.window.showInformationMessage( 'Open a file in a Git repository.' );
+
+            let patch;
+            try
+            {
+                patch = await repository.diffWithHEAD( uri.fsPath );
+            }
+            catch( error )
+            {
+                return vscode.window.showWarningMessage( 'Todo Tree could not compare this file with HEAD.' );
+            }
+            const results = await searchResults.changedTodos( uri, patch );
+            if( editor !== vscode.window.activeTextEditor || document.version !== version ) return;
+            if( !results.length ) return vscode.window.showInformationMessage( 'No scanned TODOs on changed lines.' );
+            const item = await vscode.window.showQuickPick( results.map( result => ( {
+                label: result.match.trim(),
+                description: 'Line ' + result.line,
+                result
+            } ) ), { placeHolder: 'Show TODOs on changed lines' } );
+            if( !item || editor !== vscode.window.activeTextEditor || document.version !== version ) return;
+            const position = new vscode.Position( item.result.line - 1, item.result.column - 1 );
+            editor.selection = new vscode.Selection( position, position );
+            editor.revealRange( editor.selection );
+        } ) );
+
         context.subscriptions.push( vscode.commands.registerCommand( 'todo-tree.openUrl', ( url ) =>
         {
             debug( "Opening " + url );

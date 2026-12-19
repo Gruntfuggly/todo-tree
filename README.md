@@ -163,6 +163,10 @@ Right clicking in the tree view will bring up a context menu with the following 
 
 ## Commands
 
+### Changed lines
+
+Run **Todo Tree: Show TODOs on Changed Lines** on a saved tracked file to pick a matching result from the current scan. This compares the file with Git HEAD, including staged edits. It uses the built-in Git extension and leaves the tree filters unchanged.
+
 ### Tags
 
 To make it easier to configure the tags, there are two commands available:
